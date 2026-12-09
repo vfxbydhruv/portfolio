@@ -58,7 +58,7 @@ export function About() {
           <div className="relative aspect-square">
             <div data-mask="circle" className="absolute inset-0 overflow-hidden rounded-full bg-ink-deep">
               <Image
-                src="/images/dhruv-about.webp"
+                src={`${process.env.NEXT_PUBLIC_BASE_PATH}/images/dhruv-about.webp`}
                 alt="Dhruv Dubey in a black blazer, photographed in a modern indoor setting"
                 fill
                 sizes="(min-width: 1024px) 420px, 85vw"

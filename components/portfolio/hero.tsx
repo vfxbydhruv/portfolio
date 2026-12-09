@@ -52,7 +52,7 @@ function HeroPortrait() {
 
         <div data-hero-portrait className="absolute inset-[7%] overflow-hidden rounded-full bg-ink-deep">
           <Image
-            src="/images/dhruv-hero.webp"
+            src={`${process.env.NEXT_PUBLIC_BASE_PATH}/images/dhruv-hero.webp`}
             alt="Dhruv Dubey in a black blazer, resting his chin on his hand and wearing a silver wristwatch"
             fill
             priority

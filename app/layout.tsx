@@ -1,4 +1,3 @@
-import { Analytics } from '@vercel/analytics/next'
 import type { Metadata, Viewport } from 'next'
 import { Archivo_Black, Space_Grotesk } from 'next/font/google'
 import './globals.css'
@@ -16,9 +15,9 @@ const spaceGrotesk = Space_Grotesk({
   display: 'swap',
 })
 
-const siteUrl = process.env.VERCEL_PROJECT_PRODUCTION_URL
-  ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
-  : 'http://localhost:3000'
+const basePath = process.env.NEXT_PUBLIC_BASE_PATH
+const siteUrl = new URL(`${basePath}/`, 'https://vfxbydhruv.github.io')
+const previewImage = new URL('images/dhruv-og.jpg', siteUrl)
 
 const title = 'Dhruv Dubey | Video Editor & Motion Graphics Artist'
 const description =
@@ -26,7 +25,7 @@ const description =
 const portraitAlt = 'Portrait of Dhruv Dubey, video editor and motion graphics artist'
 
 export const metadata: Metadata = {
-  metadataBase: new URL(siteUrl),
+  metadataBase: siteUrl,
   title,
   description,
   keywords: [
@@ -48,16 +47,16 @@ export const metadata: Metadata = {
     title,
     description,
     siteName: 'Dhruv Dubey',
-    images: [{ url: '/images/dhruv-og.jpg', width: 1200, height: 1200, alt: portraitAlt }],
+    images: [{ url: previewImage, width: 1200, height: 1200, alt: portraitAlt }],
   },
   twitter: {
     card: 'summary_large_image',
     title,
     description,
-    images: [{ url: '/images/dhruv-og.jpg', alt: portraitAlt }],
+    images: [{ url: previewImage, alt: portraitAlt }],
   },
   icons: {
-    icon: [{ url: '/icon.svg', type: 'image/svg+xml' }],
+    icon: [{ url: `${basePath}/icon.svg`, type: 'image/svg+xml' }],
   },
 }
 
@@ -77,7 +76,6 @@ export default function RootLayout({
     <html lang="en" className={`${archivoBlack.variable} ${spaceGrotesk.variable} bg-background`}>
       <body className="antialiased">
         {children}
-        {process.env.NODE_ENV === 'production' && <Analytics />}
       </body>
     </html>
   )
