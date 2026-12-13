@@ -174,6 +174,7 @@ export const projects: ReadonlyArray<{
     software: 'Adobe After Effects',
     href: 'https://www.instagram.com/reel/DbuoFhfT61p/',
     art: 'split',
+    video: 'https://files.catbox.moe/ezt554.mp4',
   },
   {
     title: 'Motion Graphics & Typography',
