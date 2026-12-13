@@ -165,10 +165,10 @@ export function Hero() {
             Available for Freelance &amp; Full-time
           </p>
           <div data-hero-fade className="flex flex-wrap gap-3">
-            <CtaLink href="#work" sound="whoosh">
+            <CtaLink href="#work">
               View My Work
             </CtaLink>
-            <CtaLink href="#contact" variant="outline" sound="whoosh">
+            <CtaLink href="#contact" variant="outline">
               {"Let's Talk"}
             </CtaLink>
           </div>
@@ -178,7 +178,6 @@ export function Hero() {
       <div data-hero-fade className="relative mx-auto flex max-w-6xl items-center gap-4 px-5 pb-8 md:px-8">
         <a
           href="#about"
-          data-sound="whoosh"
           className="flex items-center gap-3 text-xs font-medium uppercase tracking-[0.24em]"
         >
           <span aria-hidden="true" className="relative h-10 w-px overflow-hidden bg-content/25">

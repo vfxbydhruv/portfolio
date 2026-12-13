@@ -17,7 +17,6 @@ export function Services() {
             <li key={service.title} data-reveal className={cn('flex', service.span)}>
               <a
                 href="#contact"
-                data-sound="whoosh"
                 className="group flex min-h-60 w-full flex-col justify-between gap-12 border border-content/25 p-6 transition-colors duration-300 hover:bg-content hover:text-surface"
               >
                 <div className="flex items-start justify-between gap-4">

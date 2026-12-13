@@ -40,7 +40,6 @@ export function Footer() {
           <a
             href="#home"
             data-magnetic
-            data-sound="whoosh"
             className="group inline-flex items-center gap-3 self-start rounded-full border border-content/40 px-5 py-3 text-sm font-semibold uppercase tracking-[0.14em] transition-colors duration-300 hover:bg-content hover:text-surface sm:self-auto"
           >
             Back to top

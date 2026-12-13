@@ -3,7 +3,7 @@
 import { useEffect, useRef } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
-import { playSound } from '@/lib/sound'
+import { playClick, playSound, restoreSoundPreference, unlockSound } from '@/lib/sound'
 import { Monogram } from './vectors'
 
 const pad = (value: number) => String(value).padStart(2, '0')
@@ -21,6 +21,85 @@ export function Experience() {
   const cursorRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
+    restoreSoundPreference()
+
+    const sections = Array.from(document.querySelectorAll('main > section'))
+    const currentSection = () => {
+      const readingLine = window.innerHeight * 0.45
+      return sections.find((section) => section.getBoundingClientRect().bottom > readingLine)
+        ?? sections[sections.length - 1]
+    }
+    let section = currentSection()
+    let lastTick = -Infinity
+    let lastGear = -Infinity
+    let lastWhoosh = -Infinity
+    let lastTickY = window.scrollY
+    let frame = 0
+
+    const onScroll = () => {
+      if (frame) return
+      frame = requestAnimationFrame((now) => {
+        frame = 0
+        const nextSection = currentSection()
+        const y = window.scrollY
+        if (nextSection !== section) {
+          section = nextSection
+          if (playSound('whoosh')) {
+            lastWhoosh = now
+            lastTickY = y
+            return
+          }
+        }
+        if (now - lastTick >= 120 && now - lastWhoosh >= 340 && Math.abs(y - lastTickY) >= 28) {
+          if (playSound('tick')) {
+            lastTick = now
+            if (now - lastGear >= 420) {
+              playSound('gear')
+              lastGear = now
+            }
+          }
+          lastTickY = y
+        }
+      })
+    }
+
+    const onResize = () => {
+      section = currentSection()
+      lastTickY = window.scrollY
+    }
+    const onGesture = (event: Event) => {
+      if (event.isTrusted) void unlockSound()
+    }
+    const onClick = (event: MouseEvent) => {
+      if (!event.isTrusted) return
+      const target = (event.target as Element | null)?.closest('a[href], button')
+      if (!target) onGesture(event)
+      else if (!target.matches('[data-sound="none"], :disabled, [aria-disabled="true"]')) playClick()
+    }
+    const onOver = (event: PointerEvent) => {
+      if (event.pointerType !== 'mouse') return
+      const target = (event.target as Element | null)?.closest('[data-sound-hover]')
+      if (target && !target.contains(event.relatedTarget as Node | null)) playSound('hover')
+    }
+
+    window.addEventListener('scroll', onScroll, { passive: true })
+    window.addEventListener('resize', onResize)
+    document.addEventListener('pointerup', onGesture, { passive: true })
+    document.addEventListener('keydown', onGesture)
+    document.addEventListener('click', onClick)
+    document.addEventListener('pointerover', onOver)
+    return () => {
+      cancelAnimationFrame(frame)
+      window.removeEventListener('scroll', onScroll)
+      window.removeEventListener('resize', onResize)
+      document.removeEventListener('pointerup', onGesture)
+      document.removeEventListener('keydown', onGesture)
+      document.removeEventListener('click', onClick)
+      document.removeEventListener('pointerover', onOver)
+    }
+  }, [])
+
+  useEffect(() => {
     gsap.registerPlugin(ScrollTrigger)
 
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -28,25 +107,6 @@ export function Experience() {
     const loader = loaderRef.current
     const counter = counterRef.current
     const cleanups: Array<() => void> = []
-
-    const onClick = (event: MouseEvent) => {
-      const target = (event.target as Element | null)?.closest('a, button')
-      if (!target) return
-      const kind = target.getAttribute('data-sound')
-      if (kind === 'none') return
-      playSound(kind === 'whoosh' || kind === 'nav' ? kind : 'click')
-    }
-    const onOver = (event: PointerEvent) => {
-      const target = (event.target as Element | null)?.closest('[data-sound-hover]')
-      if (!target || target.contains(event.relatedTarget as Node | null)) return
-      playSound('hover')
-    }
-    document.addEventListener('click', onClick)
-    document.addEventListener('pointerover', onOver)
-    cleanups.push(() => {
-      document.removeEventListener('click', onClick)
-      document.removeEventListener('pointerover', onOver)
-    })
 
     const ctx = gsap.context(() => {
       const progressBars = gsap.utils.toArray<HTMLElement>('[data-progress]')

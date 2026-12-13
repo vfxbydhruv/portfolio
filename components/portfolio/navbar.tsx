@@ -49,7 +49,6 @@ export function Navbar() {
         <div className="theme-deep relative mx-auto flex max-w-6xl items-center justify-between gap-3 rounded-full border border-content/15 bg-surface py-2 pl-5 pr-2 text-content">
           <a
             href="#home"
-            data-sound="nav"
             aria-label="Dhruv Dubey, back to top"
             onClick={() => setOpen(false)}
             className="flex items-center rounded-full py-2"
@@ -65,7 +64,6 @@ export function Navbar() {
                   <li key={link.href}>
                     <a
                       href={link.href}
-                      data-sound="whoosh"
                       aria-current={current ? 'true' : undefined}
                       className={cn(
                         'block rounded-full px-3.5 py-2 text-xs font-medium uppercase tracking-[0.18em] transition-colors duration-300 hover:bg-content/10',
@@ -91,7 +89,6 @@ export function Navbar() {
             <SoundToggle />
             <a
               href="#contact"
-              data-sound="whoosh"
               className="hidden h-10 items-center gap-2 rounded-full bg-content px-4 text-xs font-semibold uppercase tracking-[0.14em] text-surface transition-colors duration-300 hover:bg-vanilla-soft sm:inline-flex"
             >
               {"Let's Talk"}
@@ -99,7 +96,6 @@ export function Navbar() {
             </a>
             <button
               type="button"
-              data-sound="nav"
               aria-expanded={open}
               aria-controls="mobile-menu"
               aria-label={open ? 'Close menu' : 'Open menu'}
@@ -148,7 +144,6 @@ export function Navbar() {
               <li key={link.href} className="border-b border-content/15">
                 <a
                   href={link.href}
-                  data-sound="whoosh"
                   onClick={() => setOpen(false)}
                   className="flex items-baseline justify-between py-3.5 font-display text-4xl uppercase tracking-tight"
                 >
@@ -164,7 +159,6 @@ export function Navbar() {
         <div className="mt-auto flex flex-col gap-4 pt-8">
           <a
             href="#contact"
-            data-sound="whoosh"
             onClick={() => setOpen(false)}
             className="flex items-center justify-between rounded-full bg-content px-6 py-4 text-sm font-semibold uppercase tracking-[0.14em] text-surface"
           >

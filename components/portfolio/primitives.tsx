@@ -45,21 +45,18 @@ export function CtaLink({
   children,
   variant = 'solid',
   external = false,
-  sound = 'click',
   className,
 }: {
   href: string
   children: ReactNode
   variant?: 'solid' | 'outline'
   external?: boolean
-  sound?: 'click' | 'whoosh'
   className?: string
 }) {
   return (
     <a
       href={href}
       data-magnetic
-      data-sound={sound}
       {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
       className={cn(
         'group inline-flex items-center justify-center gap-3 rounded-full border px-6 py-3.5 text-sm font-semibold uppercase tracking-[0.14em] transition-colors duration-300',
