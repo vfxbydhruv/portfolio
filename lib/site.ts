@@ -140,6 +140,9 @@ export const projects: ReadonlyArray<{
   software: string
   href: string
   art: ProjectArtName
+  video?: string
+  thumbnail?: string
+  aspect?: 'vertical' | 'horizontal'
 }> = [
   {
     title: 'Vishal Dhakate',
