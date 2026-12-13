@@ -186,6 +186,7 @@ export const projects: ReadonlyArray<{
     href: 'https://www.instagram.com/reel/DXzT_V8Njuz/',
     art: 'type',
     video: 'https://files.catbox.moe/glhsrh.mp4',
+    thumbnail: 'https://files.catbox.moe/1wi4sp.png',
     aspect: 'square',
   },
 ]
