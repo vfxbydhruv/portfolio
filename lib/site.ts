@@ -152,6 +152,7 @@ export const projects: ReadonlyArray<{
     software: 'Adobe After Effects',
     href: 'https://www.instagram.com/reel/DYl20fkNyQ1/',
     art: 'reel',
+    thumbnail: 'https://files.catbox.moe/9qxczk.jpg',
   },
   {
     title: 'Documentary Visual Storytelling',
