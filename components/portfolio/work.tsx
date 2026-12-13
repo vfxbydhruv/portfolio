@@ -29,7 +29,7 @@ export function Work() {
             return (
               <li key={project.href} data-reveal>
                 <div className="group flex items-start gap-5 sm:flex-col">
-                  <div data-mask="up" className={`theme-ink relative ${project.aspect === 'horizontal' ? 'aspect-video' : 'aspect-[9/16]'} w-2/5 shrink-0 overflow-hidden bg-surface text-content sm:w-full`}>
+                  <div data-mask="up" className={`theme-ink relative ${project.aspect === 'square' ? 'aspect-square' : project.aspect === 'horizontal' ? 'aspect-video' : 'aspect-[9/16]'} w-2/5 shrink-0 overflow-hidden bg-surface text-content sm:w-full`}>
                     {hasVideo ? (
                       <video
                         className="absolute inset-0 size-full object-contain"
