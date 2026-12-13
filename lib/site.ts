@@ -175,6 +175,7 @@ export const projects: ReadonlyArray<{
     href: 'https://www.instagram.com/reel/DbuoFhfT61p/',
     art: 'split',
     video: 'https://files.catbox.moe/ezt554.mp4',
+    thumbnail: 'https://files.catbox.moe/qrbsoj.png',
   },
   {
     title: 'Motion Graphics & Typography',
