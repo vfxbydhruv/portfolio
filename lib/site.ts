@@ -142,7 +142,7 @@ export const projects: ReadonlyArray<{
   art: ProjectArtName
   video?: string
   thumbnail?: string
-  aspect?: 'vertical' | 'horizontal'
+  aspect?: 'vertical' | 'horizontal' | 'square'
 }> = [
   {
     title: 'Vishal Dhakate',
@@ -185,6 +185,8 @@ export const projects: ReadonlyArray<{
     software: 'Adobe After Effects',
     href: 'https://www.instagram.com/reel/DXzT_V8Njuz/',
     art: 'type',
+    video: 'https://files.catbox.moe/glhsrh.mp4',
+    aspect: 'square',
   },
 ]
 
