@@ -153,6 +153,7 @@ export const projects: ReadonlyArray<{
     href: 'https://www.instagram.com/reel/DYl20fkNyQ1/',
     art: 'reel',
     thumbnail: 'https://files.catbox.moe/9qxczk.jpg',
+    video: 'https://files.catbox.moe/iryy5r.mp4',
   },
   {
     title: 'Documentary Visual Storytelling',
