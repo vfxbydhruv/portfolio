@@ -164,6 +164,7 @@ export const projects: ReadonlyArray<{
     href: 'https://www.instagram.com/reel/DbR-u0TJq_p/',
     art: 'documentary',
     video: 'https://files.catbox.moe/17gz5s.mp4',
+    thumbnail: 'https://files.catbox.moe/ita4v6.png',
   },
   {
     title: 'Mehak Marketing',
