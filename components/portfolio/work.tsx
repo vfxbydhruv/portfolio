@@ -1,8 +1,13 @@
+'use client'
+
+import { useState } from 'react'
 import { projects } from '@/lib/site'
 import { Headline, SectionLabel } from './primitives'
 import { ArrowUpRight, PlayGlyph, ProjectArt } from './vectors'
 
 export function Work() {
+  const [failed, setFailed] = useState<Record<string, boolean>>({})
+  const asset = (url: string) => /^https?:\/\//i.test(url) ? url : `${process.env.NEXT_PUBLIC_BASE_PATH || ''}/${url.replace(/^\/+/, '')}`
   return (
     <section id="work" className="theme-vanilla bg-surface text-content">
       <div className="mx-auto max-w-6xl px-5 py-20 md:px-8 lg:py-32">
@@ -20,39 +25,36 @@ export function Work() {
         <ul className="mt-12 grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:mt-16 lg:grid-cols-4">
           {projects.map((project, index) => {
             const number = String(index + 1).padStart(2, '0')
+            const hasVideo = !!project.video && !failed[project.href]
             return (
               <li key={project.href} data-reveal>
-                <a
-                  href={project.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  data-cursor="play"
-                  data-sound-hover
-                  className="group flex items-start gap-5 sm:flex-col"
-                >
-                  <div
-                    data-mask="up"
-                    className="theme-ink relative aspect-[9/16] w-2/5 shrink-0 overflow-hidden bg-surface text-content sm:w-full"
-                  >
-                    <ProjectArt
-                      name={project.art}
-                      className="absolute inset-0 size-full transition-transform duration-500 ease-out group-hover:scale-105"
-                    />
-                    <div
-                      aria-hidden="true"
-                      className="absolute inset-x-3 top-3 flex items-center justify-between text-xs uppercase tracking-[0.2em]"
-                    >
-                      <span className="tabular-nums">{number}</span>
-                      <span className="text-content/70">Reel</span>
-                    </div>
-                    <span
-                      aria-hidden="true"
-                      className="absolute left-1/2 top-1/2 flex size-14 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-content bg-surface transition-transform duration-300 group-hover:scale-110"
-                    >
-                      <span className="absolute inset-0 animate-ping-soft rounded-full border border-content" />
-                      <PlayGlyph className="relative size-4" />
-                    </span>
-                    <div aria-hidden="true" className="ruler absolute inset-x-3 bottom-3 h-1.5 text-content/50" />
+                <div className="group flex items-start gap-5 sm:flex-col">
+                  <div data-mask="up" className={`theme-ink relative ${project.aspect === 'horizontal' ? 'aspect-video' : 'aspect-[9/16]'} w-2/5 shrink-0 overflow-hidden bg-surface text-content sm:w-full`}>
+                    {hasVideo ? (
+                      <video
+                        className="absolute inset-0 size-full object-contain"
+                        src={asset(project.video!)}
+                        poster={project.thumbnail ? asset(project.thumbnail) : undefined}
+                        controls
+                        playsInline
+                        preload="metadata"
+                        aria-label={project.title}
+                        onError={() => setFailed(previous => ({ ...previous, [project.href]: true }))}
+                        onPlay={event => {
+                          document.querySelectorAll('video').forEach(video => {
+                            if (video !== event.currentTarget) video.pause()
+                          })
+                        }}
+                      />
+                    ) : (
+                      <a href={project.href} target="_blank" rel="noopener noreferrer" className="absolute inset-0 flex items-center justify-center" aria-label={`Watch ${project.title} on Instagram`}>
+                        {project.thumbnail ? <img src={asset(project.thumbnail)} alt={project.title} loading="lazy" className="absolute inset-0 size-full object-cover" /> : <ProjectArt name={project.art} className="absolute inset-0 size-full opacity-40" />}
+                        <span className="relative mx-2 flex flex-col items-center gap-2 text-center text-xs">
+                          <span className="flex size-12 items-center justify-center rounded-full border border-content bg-surface"><PlayGlyph className="size-4" /></span>
+                          Watch on Instagram
+                        </span>
+                      </a>
+                    )}
                   </div>
 
                   <div className="flex min-w-0 flex-1 flex-col gap-4 sm:w-full">
@@ -77,13 +79,13 @@ export function Work() {
                         </div>
                       ))}
                     </dl>
-                    <span className="inline-flex items-center gap-2 border-t border-content pt-3 text-sm font-semibold uppercase tracking-[0.14em]">
-                      Watch project
+                    <a href={project.href} target="_blank" rel="noopener noreferrer" data-sound-hover className="inline-flex items-center gap-2 border-t border-content pt-3 text-sm font-semibold uppercase tracking-[0.14em]">
+                      View on Instagram
                       <ArrowUpRight className="size-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
                       <span className="sr-only">on Instagram (opens in a new tab)</span>
-                    </span>
+                    </a>
                   </div>
-                </a>
+                </div>
               </li>
             )
           })}
