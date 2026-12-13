@@ -163,6 +163,7 @@ export const projects: ReadonlyArray<{
     software: 'Adobe After Effects',
     href: 'https://www.instagram.com/reel/DbR-u0TJq_p/',
     art: 'documentary',
+    video: 'https://files.catbox.moe/17gz5s.mp4',
   },
   {
     title: 'Mehak Marketing',
